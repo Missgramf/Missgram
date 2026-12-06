@@ -48,59 +48,7 @@ def is_premium(u: User) -> bool:
 
 def get_membership(db: Session, chat_id: int, user_id: int):
     return db.scalar(select(ChatMember).where(
-        ChatMember.chat_id == chat_id, ChatMember.user_id == user_id))
-
-def can_post_in_chat(chat: Chat, membership) -> bool:
-    if membership is None: return False
-    if chat.is_channel: return membership.role in ("owner","admin")
-    return True
-
-def assert_member(db: Session, chat_id: int, user_id: int):
-    if not get_membership(db, chat_id, user_id):
-        raise HTTPException(403, "Not a member")
-
-def assert_can_read(db: Session, chat_id: int, user_id: int):
-    c = db.get(Chat, chat_id)
-    if not c: raise HTTPException(404, "Chat not found")
-    if get_membership(db, chat_id, user_id): return
-    if c.is_channel and c.public_slug: return
-    raise HTTPException(403, "Not a member")
-
-def build_user_out(u: User, db: Session | None = None) -> dict:
-    worn = None
-    if db is not None and u.worn_nft_id:
-        it = db.get(UserNFT, u.worn_nft_id)
-        if it:
-            worn = {"id": it.id, "user_id": it.user_id, "nft_id": it.nft_id,
-                    "serial": it.serial, "price": it.price,
-                    "granted_at": it.granted_at,
-                    "for_sale": it.for_sale, "sale_price": it.sale_price,
-                    "nft": {"id": it.nft.id, "name": it.nft.name,
-                            "image_url": it.nft.image_url,
-                            "collection": it.nft.collection,
-                            "base_price": it.nft.base_price}}
-    return {
-        "id": u.id, "username": u.username,
-        "is_admin": u.is_admin, "is_creator": u.is_creator,
-        "is_banned": u.is_banned,
-        "verification": u.verification, "bio": u.bio,
-        "avatar_url": u.avatar_url, "avatar_thumb_url": u.avatar_thumb_url,
-        "is_premium": is_premium(u),
-        "premium_until": u.premium_until,
-        "premium_color": u.premium_color or "default",
-        "premium_emoji_status": u.premium_emoji_status,
-        "stars_balance": u.stars_balance,
-        "gram_balance": u.gram_balance,
-        "scam_badge": bool(u.scam_badge and (u.scam_badge_until is None or u.scam_badge_until > datetime.utcnow())),
-        "scam_badge_until": u.scam_badge_until,
-        "worn_nft": worn,
-        "last_seen": u.last_seen.isoformat() if u.last_seen else None,
-    }
-
-def build_chat_out(db: Session, chat: Chat, user_id: int) -> dict:
-    count = db.scalar(select(func.count()).select_from(ChatMember)
-                      .where(ChatMember.chat_id == chat.id)) or 0
-    m = get_membership(db, chat.id, user_id)
+        count = (db.scalar(select(func.count()).select_from(ChatMember).where(ChatMember.chat_id == chat.id)) or 0) + chat.extra_subscribers
     return {
         "id": chat.id, "title": chat.title, "is_group": chat.is_group,
         "is_channel": chat.is_channel, "verification": chat.verification,
