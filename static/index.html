@@ -15,9 +15,7 @@
   --text-main: #ffffff;
   --text-muted: #8e8e93;
   --border: #2c2c2e;
-  --bot-banner: #2c2c2e;
-  --gift-trophy: #3d4d3b;
-  --gift-sword: #303238;
+  --green: #32d74b;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 body {
@@ -32,104 +30,128 @@ body {
 
 /* --- НИЖНЯЯ НАВИГАЦИЯ (Плавающая) --- */
 .bottom-nav-container {
-  position: fixed; bottom: 20px; left: 16px; right: 16px; z-index: 100;
+  position: fixed; bottom: 20px; left: 12px; right: 12px; z-index: 100;
   display: flex; justify-content: center; pointer-events: none;
 }
 .bottom-nav {
-  background: rgba(30, 30, 32, 0.9); backdrop-filter: blur(20px); border-radius: 30px;
+  background: rgba(30, 30, 32, 0.85); backdrop-filter: blur(20px); border-radius: 24px;
   display: flex; justify-content: space-around; align-items: center;
   width: 100%; max-width: 400px; height: 64px; pointer-events: auto;
-  padding: 0 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  padding: 0 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.5);
 }
 .nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--text-muted); font-size: 11px; font-weight: 500; cursor: pointer; position: relative; flex: 1; height: 100%; border-radius: 20px; }
 .nav-item.active { color: var(--accent); }
 .nav-item.active .nav-icon-bg { background: rgba(10, 132, 255, 0.15); }
-.nav-icon-bg { width: 48px; height: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 2px; transition: 0.2s; }
-.nav-badge { position: absolute; top: 6px; right: 16px; background: var(--accent); color: #fff; font-size: 10px; padding: 1px 5px; border-radius: 10px; font-weight: bold; }
+.nav-icon-bg { width: 52px; height: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 2px; transition: 0.2s; }
+.nav-badge { position: absolute; top: 6px; right: 14px; background: var(--accent); color: #fff; font-size: 10px; padding: 1px 5px; border-radius: 10px; font-weight: bold; }
 .nav-avatar { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
 
 /* --- ЭКРАН 1: СПИСОК ЧАТОВ --- */
 #screen-chats .top-header { display: flex; align-items: center; justify-content: space-between; padding: 16px; padding-top: env(safe-area-inset-top, 16px); }
-.header-title { font-size: 24px; font-weight: 700; }
-.header-btn { background: rgba(255,255,255,0.1); border: none; border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px; cursor: pointer; }
+.header-title { font-size: 22px; font-weight: 700; margin-left: 10px;}
+.header-btn { background: rgba(255,255,255,0.1); border: none; border-radius: 50%; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px; cursor: pointer; }
 .search-container { padding: 0 16px 12px; }
-.search-bar { background: var(--bg-input); border-radius: 12px; padding: 10px 16px; display: flex; align-items: center; gap: 10px; color: var(--text-muted); }
+.search-bar { background: var(--bg-hover); border-radius: 12px; padding: 10px 16px; display: flex; align-items: center; gap: 10px; color: var(--text-muted); }
 .search-bar input { background: none; border: none; color: var(--text-main); font-size: 16px; outline: none; width: 100%; }
+.tabs { display: flex; background: var(--bg-hover); border-radius: 20px; margin: 0 16px 12px; padding: 4px; }
+.tab { flex: 1; text-align: center; padding: 8px 0; font-size: 14px; font-weight: 500; border-radius: 16px; color: var(--text-main); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.tab.active { background: #2c3e50; color: #fff; }
+.tab-badge { background: rgba(255,255,255,0.2); padding: 2px 6px; border-radius: 10px; font-size: 12px; }
+
 .chat-list { flex: 1; overflow-y: auto; padding-bottom: 100px; }
 .chat-item { display: flex; align-items: center; padding: 12px 16px; gap: 12px; cursor: pointer; }
-.chat-avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex-shrink: 0; background: #333; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+.chat-avatar { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; flex-shrink: 0; background: #333; display: flex; align-items: center; justify-content: center; font-size: 24px; }
 .chat-content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .chat-row-top { display: flex; justify-content: space-between; align-items: baseline; }
-.chat-name { font-weight: 600; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.chat-time { font-size: 12px; color: var(--text-muted); }
+.chat-name { font-weight: 600; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 4px; }
+.mute-icon { font-size: 12px; color: var(--text-muted); }
+.chat-time { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
 .chat-preview { font-size: 14px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.chat-badge { background: var(--accent); color: #fff; font-size: 12px; font-weight: bold; padding: 2px 6px; border-radius: 10px; min-width: 20px; text-align: center; }
+.chat-preview.blue { color: var(--accent); }
+.chat-badge { background: var(--text-muted); color: var(--bg-main); font-size: 12px; font-weight: bold; padding: 2px 8px; border-radius: 10px; min-width: 24px; text-align: center; }
+.chat-badge.unread { background: var(--accent); color: #fff; }
+.chat-check { color: var(--accent); font-size: 14px; }
+
+.fab {
+  position: fixed; bottom: 100px; right: 20px; width: 56px; height: 56px;
+  background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 28px; box-shadow: 0 4px 12px rgba(10, 132, 255, 0.4); cursor: pointer; z-index: 10;
+}
 
 /* --- ЭКРАН 2: ЧАТ --- */
-#screen-chat .chat-header { display: flex; align-items: center; padding: 10px 16px; background: var(--bg-panel); gap: 12px; border-bottom: 1px solid var(--border); padding-top: env(safe-area-inset-top, 10px); z-index: 10; }
-.back-btn { background: none; border: none; color: var(--accent); font-size: 24px; cursor: pointer; padding-right: 8px; }
+#screen-chat .chat-header { display: flex; align-items: center; padding: 10px 16px; background: var(--bg-main); gap: 12px; padding-top: env(safe-area-inset-top, 10px); z-index: 10; }
+.back-btn { background: rgba(255,255,255,0.1); border: none; color: #fff; width: 40px; height: 40px; border-radius: 50%; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .chat-header-info { flex: 1; display: flex; flex-direction: column; }
-.chat-header-name { font-weight: 600; font-size: 16px; }
+.chat-header-name { font-weight: 600; font-size: 18px; }
 .chat-header-status { font-size: 13px; color: var(--text-muted); }
-.header-actions { display: flex; gap: 16px; color: var(--text-muted); font-size: 20px; }
+.header-actions-btn { background: rgba(255,255,255,0.1); border: none; color: #fff; width: 40px; height: 40px; border-radius: 50%; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 
 /* Баннер бота */
-.bot-banner { background: var(--bot-banner); margin: 8px 16px; padding: 10px 16px; border-radius: 16px; display: flex; align-items: center; gap: 12px; }
-.bot-avatar { width: 40px; height: 40px; border-radius: 50%; background: #333; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px; }
+.bot-banner { background: var(--bg-hover); margin: 8px 16px; padding: 12px 16px; border-radius: 16px; display: flex; align-items: center; gap: 12px; }
+.bot-avatar { width: 36px; height: 36px; border-radius: 50%; background: #333; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 10px; }
 .bot-info { flex: 1; display: flex; flex-direction: column; }
-.bot-name { font-weight: bold; font-size: 14px; }
-.bot-desc { font-size: 12px; color: var(--text-muted); }
-.bot-stop { background: #32d74b; color: #fff; border: none; padding: 6px 12px; border-radius: 16px; font-weight: bold; font-size: 13px; cursor: pointer; }
+.bot-name { font-weight: bold; font-size: 15px; }
+.bot-desc { font-size: 13px; color: var(--text-muted); }
+.bot-stop { background: var(--green); color: #000; border: none; padding: 6px 14px; border-radius: 16px; font-weight: bold; font-size: 14px; cursor: pointer; }
+.bot-settings { color: var(--text-muted); font-size: 20px; }
 
-/* Сообщения */
-#messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 8px; background-image: url('data:image/svg+xml;utf8,<svg width="200" height="200" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="2"><circle cx="50" cy="50" r="20"/><path d="M100 20 L120 40 L100 60 Z"/><rect x="150" y="150" width="30" height="30" rx="5"/></g></svg>'); }
+/* Сообщения и Подарки */
+#messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 8px; background-image: url('data:image/svg+xml;utf8,<svg width="200" height="200" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1.5"><circle cx="30" cy="30" r="15"/><path d="M150 50 l20 20 -20 20z"/><rect x="100" y="150" width="30" height="30" rx="5"/><circle cx="180" cy="180" r="10"/></g></svg>'); background-size: 150px 150px; }
 .msg { max-width: 80%; padding: 8px 12px; border-radius: 16px; background: var(--bg-panel); color: #fff; font-size: 15px; align-self: flex-start; position: relative; }
 .msg.mine { align-self: flex-end; background: #2b5278; }
 .msg .time { font-size: 11px; color: rgba(255,255,255,0.5); float: right; margin: 4px 0 -4px 8px; }
-.system-msg { align-self: center; background: rgba(255,255,255,0.1); font-size: 12px; padding: 4px 12px; border-radius: 12px; margin: 8px 0; color: #ccc; }
+.system-msg { align-self: center; background: rgba(255,255,255,0.15); font-size: 13px; padding: 6px 14px; border-radius: 16px; margin: 8px 0; color: #fff; display: flex; align-items: center; gap: 8px; }
+.system-msg .time { font-size: 11px; opacity: 0.7; }
 
-/* Карточки Подарков (Gifts) */
-.gift-card { align-self: flex-start; width: 260px; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; align-items: center; text-align: center; margin: 4px 0; position: relative; }
-.gift-trophy { background: var(--gift-trophy); }
-.gift-sword { background: var(--gift-sword); }
-.gift-img { font-size: 80px; margin-bottom: 10px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5)); }
-.gift-title { font-size: 14px; font-weight: bold; margin-bottom: 4px; display: flex; align-items: center; justify-content: center; gap: 6px; }
-.gift-sub { font-size: 12px; color: #ccc; margin-bottom: 12px; }
-.gift-details { width: 100%; display: flex; justify-content: space-between; font-size: 12px; color: #aaa; margin-bottom: 4px; }
+/* Карточки Подарков */
+.gift-card { align-self: flex-start; width: 260px; border-radius: 20px; padding: 24px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; margin: 4px 0; position: relative; }
+.gift-trophy { background: linear-gradient(135deg, #2c3e2e, #1c261d); border: 1px solid rgba(255,255,255,0.1); }
+.gift-sword { background: linear-gradient(135deg, #2a2c33, #1a1b1e); border: 1px solid rgba(255,255,255,0.1); }
+.gift-img { font-size: 90px; margin-bottom: 12px; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.6)); }
+.gift-title { font-size: 15px; font-weight: bold; margin-bottom: 6px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.gift-sub { font-size: 13px; color: #ccc; margin-bottom: 16px; line-height: 1.4; }
+.gift-details { width: 100%; display: flex; justify-content: space-between; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
 .gift-details span:last-child { color: #fff; font-weight: bold; }
-.gift-view-btn { margin-top: 16px; background: rgba(255,255,255,0.1); border: none; color: #fff; padding: 8px 24px; border-radius: 16px; font-weight: bold; cursor: pointer; }
-.gift-tag { position: absolute; top: 10px; right: 10px; font-size: 10px; background: rgba(0,0,0,0.3); padding: 2px 6px; border-radius: 8px; }
+.gift-view-btn { margin-top: 16px; background: rgba(255,255,255,0.1); border: none; color: #fff; padding: 10px 30px; border-radius: 20px; font-weight: bold; cursor: pointer; font-size: 15px; }
+.gift-tag { position: absolute; top: 14px; right: 14px; font-size: 11px; background: rgba(0,0,0,0.4); padding: 4px 8px; border-radius: 10px; color: #ccc; }
 
 /* Поле ввода */
-#composer { display: flex; padding: 12px 16px; background: var(--bg-main); gap: 12px; align-items: center; padding-bottom: env(safe-area-inset-bottom, 12px); border-top: 1px solid var(--border); }
-#msg-input { flex: 1; background: var(--bg-input); border: none; padding: 12px 16px; border-radius: 20px; color: #fff; outline: none; font-size: 15px; }
-.composer-btn { background: var(--bg-input); border: none; width: 44px; height: 44px; border-radius: 50%; color: var(--text-muted); font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-.composer-btn.mic { background: #32d74b; color: #000; }
-.composer-btn.attach { background: transparent; }
+#composer { display: flex; padding: 12px 16px; background: var(--bg-main); gap: 10px; align-items: center; padding-bottom: env(safe-area-inset-bottom, 12px); }
+.composer-btn { background: transparent; border: none; color: var(--text-muted); font-size: 24px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+#msg-input { flex: 1; background: var(--bg-panel); border: none; padding: 12px 16px; border-radius: 20px; color: #fff; outline: none; font-size: 16px; }
+.mic { background: var(--green); color: #000; width: 48px; height: 48px; border-radius: 50%; font-size: 22px; }
 
 /* --- ЭКРАН 3: ПРОФИЛЬ / НАСТРОЙКИ --- */
 .profile-top { display: flex; justify-content: space-between; padding: 16px; padding-top: env(safe-area-inset-top, 16px); }
 .profile-avatar-wrap { display: flex; flex-direction: column; align-items: center; margin-top: 10px; position: relative; }
-.profile-avatar { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid var(--bg-panel); }
-.camera-icon { position: absolute; bottom: 0; right: 0; background: var(--accent); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 3px solid var(--bg-main); font-size: 14px; }
-.profile-name { font-size: 22px; font-weight: 700; margin-top: 12px; }
-.profile-status { color: var(--text-muted); font-size: 14px; margin-top: 4px; }
+.profile-avatar { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; }
+.camera-icon { position: absolute; bottom: 30px; right: 10px; background: var(--accent); width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 3px solid var(--bg-main); font-size: 16px; color: #fff; }
+.profile-name { font-size: 24px; font-weight: 700; margin-top: 12px; }
+.profile-status { color: var(--text-muted); font-size: 15px; margin-top: 4px; }
 .profile-actions { display: flex; gap: 10px; margin: 20px 16px; }
-.action-btn { flex: 1; background: var(--bg-panel); border: none; border-radius: 12px; padding: 12px 0; color: #fff; font-size: 13px; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
-.action-btn span:first-child { font-size: 20px; }
+.action-btn { flex: 1; background: var(--bg-panel); border: none; border-radius: 16px; padding: 14px 0; color: #fff; font-size: 13px; font-weight: 500; display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; }
+.action-btn span:first-child { font-size: 22px; }
 
-/* Настройки */
-.settings-list { padding: 16px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; padding-bottom: 100px; }
+.music-widget { background: var(--bg-panel); border-radius: 16px; margin: 0 16px 12px; padding: 12px; display: flex; align-items: center; gap: 12px; }
+.music-icon { width: 54px; height: 54px; background: #333; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.music-info { display: flex; flex-direction: column; gap: 4px; }
+.music-title { font-weight: bold; font-size: 15px; }
+.music-artist { color: var(--text-muted); font-size: 13px; }
+
+.info-list { background: var(--bg-panel); border-radius: 16px; margin: 0 16px; padding: 0 16px; }
+.info-item { padding: 14px 0; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 4px; }
+.info-item:last-child { border-bottom: none; }
+.info-value { font-size: 16px; }
+.info-label { font-size: 13px; color: var(--text-muted); }
+
+.settings-list { padding: 16px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; padding-bottom: 100px; }
 .settings-group { background: var(--bg-panel); border-radius: 16px; overflow: hidden; }
-.settings-item { display: flex; align-items: center; padding: 16px; gap: 16px; border-bottom: 1px solid var(--border); cursor: pointer; }
+.settings-item { display: flex; align-items: center; padding: 14px 16px; gap: 16px; border-bottom: 1px solid var(--border); cursor: pointer; }
 .settings-item:last-child { border-bottom: none; }
-.settings-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #fff; }
-.settings-text { flex: 1; font-size: 16px; }
-.settings-value { color: var(--text-muted); font-size: 14px; }
-
-/* Оверлеи */
-#lightbox { position:fixed; inset:0; background:rgba(0,0,0,0.9); display:none; align-items:center; justify-content:center; z-index:1000; }
-#lightbox img { max-width:95vw; max-height:95vh; border-radius:8px; }
+.settings-icon { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #fff; }
+.settings-text { flex: 1; font-size: 16px; font-weight: 500; }
+.settings-value { color: var(--text-muted); font-size: 15px; }
+.settings-value.blue { color: var(--accent); }
 ::-webkit-scrollbar { display: none; }
 </style>
 </head>
@@ -138,8 +160,11 @@ body {
 <!-- ЭКРАН 1: СПИСОК ЧАТОВ -->
 <div id="screen-chats" class="screen active">
   <div class="top-header">
-    <div style="display:flex;align-items:center;gap:12px;">
-      <img class="nav-avatar" id="top-avatar" src="" style="width:40px;height:40px;border:2px solid var(--accent);">
+    <div style="display:flex;align-items:center;">
+      <div style="position:relative">
+        <img class="nav-avatar" id="top-avatar" src="" style="width:40px;height:40px;border:2px solid #6a1b9a;">
+        <div style="position:absolute;bottom:0;right:0;width:10px;height:10px;background:var(--green);border-radius:50%;border:2px solid #000;"></div>
+      </div>
       <div class="header-title">Updating...</div>
     </div>
     <button class="header-btn">⋮</button>
@@ -152,7 +177,89 @@ body {
     </div>
   </div>
 
-  <div class="chat-list" id="chat-list"></div>
+  <div class="tabs">
+    <div class="tab active">All Chats <span class="tab-badge" style="background:var(--accent);color:#fff">5</span></div>
+    <div class="tab">Личные <span class="tab-badge">1</span></div>
+  </div>
+
+  <div class="chat-list" id="chat-list">
+    <!-- Хардкод чатов для визуала (как на скрине) -->
+    <div class="chat-item" onclick="openChat('demo1', 'Химера Дополнения')">
+      <div class="chat-avatar" style="background:#1e3a2b;">🖼️</div>
+      <div class="chat-content">
+        <div class="chat-row-top">
+          <div class="chat-name">Химера Дополнения <span class="mute-icon">🔕</span></div>
+          <div class="chat-time">18:55 📌</div>
+        </div>
+        <div class="chat-row-top">
+          <div class="chat-preview">🧸🍇 #!/bin/bash: 0 #Protected...</div>
+          <div class="chat-badge unread">6</div>
+        </div>
+      </div>
+    </div>
+    <div class="chat-item" onclick="openChat('demo2', 'dissosation')">
+      <div class="chat-avatar" style="background:#fff;">🕴️</div>
+      <div class="chat-content">
+        <div class="chat-row-top">
+          <div class="chat-name">dissosation</div>
+          <div class="chat-time">Sat <span class="chat-check">✓</span></div>
+        </div>
+        <div class="chat-row-top">
+          <div class="chat-preview">Дай его акк</div>
+        </div>
+      </div>
+    </div>
+    <div class="chat-item" onclick="openChat('demo3', 'Vibeify')">
+      <div class="chat-avatar" style="background:#000;color:#32d74b;">🎵</div>
+      <div class="chat-content">
+        <div class="chat-row-top">
+          <div class="chat-name">Vibeify — Музыка & Shaz...</div>
+          <div class="chat-time">Fri 📌</div>
+        </div>
+        <div class="chat-row-top">
+          <div class="chat-preview">🤔 Не узнал трек. Советы: 10–20 с...</div>
+        </div>
+      </div>
+    </div>
+    <div class="chat-item" onclick="openChat('demo4', 'Иван чмо')">
+      <div class="chat-avatar" style="background:#555;">🕺</div>
+      <div class="chat-content">
+        <div class="chat-row-top">
+          <div class="chat-name">Иван чмо</div>
+          <div class="chat-time">Sat 📌</div>
+        </div>
+        <div class="chat-row-top">
+          <div class="chat-preview blue">Иван чмо transferred a gift to you!</div>
+        </div>
+      </div>
+    </div>
+    <div class="chat-item" onclick="openChat('demo5', 'Скачать музыку')">
+      <div class="chat-avatar" style="background:#4a148c;">🎶</div>
+      <div class="chat-content">
+        <div class="chat-row-top">
+          <div class="chat-name">Скачать музыку | Поис...</div>
+          <div class="chat-time">14:45 📌</div>
+        </div>
+        <div class="chat-row-top">
+          <div class="chat-preview">📼 🎁 Frostbite boss fight part 2...</div>
+        </div>
+      </div>
+    </div>
+    <div class="chat-item" onclick="openChat('demo6', 'ЧАТ MERIXTI')">
+      <div class="chat-avatar" style="background:#fff;color:#000;font-weight:bold;">M</div>
+      <div class="chat-content">
+        <div class="chat-row-top">
+          <div class="chat-name">💬 ЧАТ MERIXTI👻 <span class="mute-icon">🔕</span></div>
+          <div class="chat-time">19:42</div>
+        </div>
+        <div class="chat-row-top">
+          <div class="chat-preview">👤 Билли: меня не надо</div>
+          <div class="chat-badge unread">999</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="fab">+</div>
 </div>
 
 <!-- ЭКРАН 2: ЧАТ -->
@@ -164,12 +271,9 @@ body {
       <div class="chat-header-name" id="chat-title">Иван чмо</div>
       <div class="chat-header-status">last seen recently</div>
     </div>
-    <div class="header-actions">
-      <span>⋮</span>
-    </div>
+    <button class="header-actions-btn">⋮</button>
   </div>
 
-  <!-- Баннер бота (как на скрине) -->
   <div class="bot-banner">
     <div class="bot-avatar">ENTERMOD</div>
     <div class="bot-info">
@@ -177,21 +281,20 @@ body {
       <div class="bot-desc">bot manages this chat</div>
     </div>
     <button class="bot-stop">Stop</button>
-    <span>🎛</span>
+    <span class="bot-settings">🎛</span>
   </div>
 
   <div id="messages">
-    <!-- Статичные подарки для визуала (как на фото) -->
-    <div class="system-msg">Иван чмо sent you a gift for 100 Stars <span style="float:right; margin-left:8px; opacity:0.5">20:36</span></div>
+    <div class="system-msg">Иван чмо sent you a gift for 100 Stars <span class="time">20:36</span></div>
     
     <div class="gift-card gift-trophy">
       <div class="gift-img">🏆</div>
-      <div class="gift-title">Gift from <img src="" class="nav-avatar" style="width:16px;height:16px"> Иван</div>
+      <div class="gift-title">Gift from <img src="" class="nav-avatar" style="width:20px;height:20px"> Иван</div>
       <div class="gift-sub">You can add this gift to your profile.</div>
       <button class="gift-view-btn">View</button>
     </div>
 
-    <div class="system-msg">Иван чмо transferred a gift to you! <span style="float:right; margin-left:8px; opacity:0.5">20:37</span></div>
+    <div class="system-msg">Иван чмо transferred a gift to you! <span class="time">20:37</span></div>
 
     <div class="gift-card gift-sword">
       <div class="gift-tag">gift</div>
@@ -206,9 +309,9 @@ body {
   </div>
 
   <div id="composer">
-    <button class="composer-btn" style="background:transparent">😊</button>
+    <button class="composer-btn">😊</button>
     <input id="msg-input" placeholder="Message" onkeydown="if(event.key==='Enter') sendMessage()">
-    <button class="composer-btn attach">📎</button>
+    <button class="composer-btn">📎</button>
     <button class="composer-btn mic">🎤</button>
   </div>
 </div>
@@ -216,70 +319,91 @@ body {
 <!-- ЭКРАН 3: ПРОФИЛЬ / НАСТРОЙКИ -->
 <div id="screen-settings" class="screen">
   <div class="profile-top">
-    <button class="header-btn" style="background:var(--bg-panel)">⛶</button>
+    <button class="header-btn" style="border-radius:12px;background:var(--bg-panel)">⛶</button>
     <div style="display:flex;gap:12px;">
-      <button class="header-btn" style="background:var(--bg-panel)">🔍</button>
-      <button class="header-btn" style="background:var(--bg-panel)">⋮</button>
+      <button class="header-btn" style="border-radius:20px;background:var(--bg-panel)">🔍</button>
+      <button class="header-btn" style="border-radius:20px;background:var(--bg-panel)">⋮</button>
     </div>
   </div>
 
-  <div class="profile-avatar-wrap">
-    <img class="profile-avatar" id="profile-avatar" src="">
-    <div class="camera-icon">📷</div>
-    <div class="profile-name" id="profile-name">hxazh</div>
-    <div class="profile-status" id="profile-username">@hxazh</div>
-  </div>
-
-  <div class="profile-actions">
-    <button class="action-btn"><span>📷</span><span>Set Photo</span></button>
-    <button class="action-btn"><span>✏️</span><span>Edit Info</span></button>
-    <button class="action-btn"><span>⚙️</span><span>Settings</span></button>
-  </div>
-
-  <div class="settings-list">
-    <div style="background:var(--bg-panel);border-radius:16px;padding:16px;display:flex;align-items:center;gap:12px;margin-bottom:8px;">
-      <div style="background:#ff3b30;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;">📨</div>
-      <div style="font-size:16px;font-weight:bold;">exteraGram Preferences</div>
+  <div style="overflow-y:auto; padding-bottom:100px;">
+    <div class="profile-avatar-wrap">
+      <img class="profile-avatar" id="profile-avatar" src="">
+      <div class="camera-icon">📷</div>
+      <div class="profile-name" id="profile-name">hxazh</div>
+      <div class="profile-status" id="profile-username">+57 (311) 392-8891 · @hxazh</div>
     </div>
 
-    <div class="settings-group">
-      <div class="settings-item">
-        <div class="settings-icon" style="background:#0a84ff;">👤</div>
-        <div class="settings-text">Account</div>
+    <div class="profile-actions">
+      <button class="action-btn"><span>📷</span><span>Set Photo</span></button>
+      <button class="action-btn"><span>✏️</span><span>Edit Info</span></button>
+      <button class="action-btn"><span>⚙️</span><span>Settings</span></button>
+    </div>
+
+    <div class="music-widget">
+      <div class="music-icon">💿</div>
+      <div class="music-info">
+        <div class="music-title">PIXY LEGACY-XXXX. Music T...</div>
+        <div class="music-artist">Unknown artist</div>
       </div>
-      <div class="settings-item">
-        <div class="settings-icon" style="background:#ff9500;">💬</div>
-        <div class="settings-text">Chat Settings</div>
+    </div>
+
+    <div class="info-list">
+      <div class="info-item">
+        <div class="info-value">+57 (311) 392-8891</div>
+        <div class="info-label">Mobile</div>
       </div>
-      <div class="settings-item">
-        <div class="settings-icon" style="background:#32d74b;">🔑</div>
-        <div class="settings-text">Privacy & Security</div>
+      <div class="info-item">
+        <div class="info-value">@hxazh</div>
+        <div class="info-label">Username</div>
       </div>
-      <div class="settings-item">
-        <div class="settings-icon" style="background:#ff3b30;">🔔</div>
-        <div class="settings-text">Notifications</div>
+    </div>
+
+    <div class="settings-list" style="margin-top:12px;">
+      <div style="background:var(--bg-panel);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+        <div style="background:#ff3b30;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;">✈️</div>
+        <div style="font-size:16px;font-weight:bold;">exteraGram Preferences</div>
       </div>
-      <div class="settings-item">
-        <div class="settings-icon" style="background:#5e5ce6;">📊</div>
-        <div class="settings-text">Data and Storage</div>
-      </div>
-      <div class="settings-item">
-        <div class="settings-icon" style="background:#0a84ff;">📁</div>
-        <div class="settings-text">Chat Folders</div>
-      </div>
-      <div class="settings-item">
-        <div class="settings-icon" style="background:#64d2ff;">💻</div>
-        <div class="settings-text">Devices</div>
-        <div class="settings-value">7</div>
-      </div>
-      <div class="settings-item">
-        <div class="settings-icon" style="background:#ff9500;">🔋</div>
-        <div class="settings-text">Power Saving</div>
-      </div>
-      <div class="settings-item">
-        <div class="settings-icon" style="background:#bf5af2;">🌐</div>
-        <div class="settings-text">Language</div>
-        <div class="settings-value" style="color:var(--accent)">English</div>
+
+      <div class="settings-group">
+        <div class="settings-item">
+          <div class="settings-icon" style="background:#0a84ff;">👤</div>
+          <div class="settings-text">Account</div>
+        </div>
+        <div class="settings-item">
+          <div class="settings-icon" style="background:#ff9500;">💬</div>
+          <div class="settings-text">Chat Settings</div>
+        </div>
+        <div class="settings-item">
+          <div class="settings-icon" style="background:#32d74b;">🔑</div>
+          <div class="settings-text">Privacy & Security</div>
+        </div>
+        <div class="settings-item">
+          <div class="settings-icon" style="background:#ff3b30;">🔔</div>
+          <div class="settings-text">Notifications</div>
+        </div>
+        <div class="settings-item">
+          <div class="settings-icon" style="background:#0a84ff;">📊</div>
+          <div class="settings-text">Data and Storage</div>
+        </div>
+        <div class="settings-item">
+          <div class="settings-icon" style="background:#0a84ff;">📁</div>
+          <div class="settings-text">Chat Folders</div>
+        </div>
+        <div class="settings-item">
+          <div class="settings-icon" style="background:#0a84ff;">💻</div>
+          <div class="settings-text">Devices</div>
+          <div class="settings-value blue">7</div>
+        </div>
+        <div class="settings-item">
+          <div class="settings-icon" style="background:#ff9500;">🔋</div>
+          <div class="settings-text">Power Saving</div>
+        </div>
+        <div class="settings-item">
+          <div class="settings-icon" style="background:#bf5af2;">🌐</div>
+          <div class="settings-text">Language</div>
+          <div class="settings-value blue">English</div>
+        </div>
       </div>
     </div>
   </div>
@@ -289,7 +413,7 @@ body {
 <div class="bottom-nav-container">
   <div class="bottom-nav">
     <div class="nav-item active" id="nav-chats" onclick="showScreen('screen-chats', this)">
-      <div class="nav-icon-bg">💬<span class="nav-badge" id="nav-badge" style="display:none">5</span></div>
+      <div class="nav-icon-bg">💬<span class="nav-badge">5</span></div>
       <span>Chats</span>
     </div>
     <div class="nav-item">
@@ -307,14 +431,10 @@ body {
   </div>
 </div>
 
-<div id="lightbox" onclick="this.style.display='none'"><img id="lightbox-img" src=""></div>
-
 <script>
-const API = '';
 let token = localStorage.getItem('token');
 let me = null;
 let currentChat = null;
-let ws = null;
 let allChats = [];
 
 const DEFAULT_AVATAR = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect fill="#2c2c2e" width="40" height="40"/><circle cx="20" cy="15" r="7" fill="#0a84ff"/><path fill="#0a84ff" d="M6 36c0-7.7 6.3-14 14-14s14 6.3 14 14z"/></svg>');
@@ -326,7 +446,7 @@ async function api(path, opts={}) {
   return r.json();
 }
 
-// Смена экранов
+// Переключение экранов
 function showScreen(screenId, navElement) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(screenId).classList.add('active');
@@ -345,90 +465,16 @@ async function init() {
   try { me = await api('/api/me'); } catch { return; }
   document.getElementById('top-avatar').src = safeUrl(me.avatar_thumb_url);
   document.getElementById('nav-avatar').src = safeUrl(me.avatar_thumb_url);
-  await loadChats();
+  document.getElementById('chat-avatar').src = safeUrl(me.avatar_thumb_url);
+  document.getElementById('profile-avatar').src = safeUrl(me.avatar_thumb_url);
 }
 
 function safeUrl(u) { return (u && u.startsWith('/static/uploads/')) ? u : DEFAULT_AVATAR; }
-function escape(s) { return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
-async function loadChats() {
-  allChats = await api('/api/chats');
-  renderChatList(allChats);
-  if(allChats.length > 0) {
-    document.getElementById('nav-badge').style.display = 'block';
-    document.getElementById('nav-badge').textContent = allChats.length;
-  }
-}
-
-function renderChatList(chats) {
-  const el = document.getElementById('chat-list');
-  el.innerHTML = '';
-  chats.forEach(c => {
-    const d = document.createElement('div');
-    d.className = 'chat-item';
-    let icon = c.is_channel ? '📢' : (c.is_group ? '👥' : '💬');
-    d.innerHTML = `
-      <div class="chat-avatar">${icon}</div>
-      <div class="chat-content">
-        <div class="chat-row-top">
-          <div class="chat-name">${escape(c.title || 'Личный чат')}</div>
-          <div class="chat-time">19:42</div>
-        </div>
-        <div class="chat-row-top">
-          <div class="chat-preview" style="color:var(--text-muted)">Нажмите, чтобы открыть</div>
-          <div class="chat-badge">6</div>
-        </div>
-      </div>
-    `;
-    d.onclick = () => openChat(c.id, c.title);
-    el.appendChild(d);
-  });
-}
-
-function filterChats() {
-  const q = document.getElementById('search-input').value.toLowerCase();
-  renderChatList(allChats.filter(c => (c.title||'').toLowerCase().includes(q)));
-}
-
-// ================= ЧАТ =================
-async function openChat(chatId, title) {
-  currentChat = chatId;
-  document.getElementById('chat-title').textContent = title || 'Чат';
-  document.getElementById('screen-chat').classList.add('active');
-  
-  // Очищаем старые сообщения (оставляем подарки для визуала, как на скрине)
-  const msgBox = document.getElementById('messages');
-  // msgBox.innerHTML = ''; // Расскомментируй, если хочешь убрать подарки
-
-  const msgs = await api(`/api/chats/${chatId}/messages`);
-  // msgs.forEach(m => addMessage(m)); // Расскомментируй для реальных сообщений
-
-  if (ws) ws.close();
-  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
-  ws = new WebSocket(`${proto}://${location.host}/ws/${chatId}?token=${token}`);
-  ws.onmessage = (e) => {
-    const d = JSON.parse(e.data);
-    if (d.type === 'message') addMessage(d);
-  };
-}
-
-function addMessage(m) {
-  if (document.getElementById('m-'+m.id)) return;
-  const box = document.getElementById('messages');
-  const el = document.createElement('div');
-  el.className = 'msg ' + (m.sender_id === me.id ? 'mine' : '');
-  el.id = 'm-'+m.id;
-  
-  let html = '';
-  if (m.text) html += `<div>${escape(m.text)}</div>`;
-  if (m.media_url) html += `<img src="${safeUrl(m.media_url)}" style="max-width:100%;border-radius:8px;margin-top:4px;" onclick="showLightbox('${safeUrl(m.media_url)}')">`;
-  
-  const time = new Date(m.created_at).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
-  html += `<span class="time">${time} ${m.sender_id === me.id ? '✓✓' : ''}</span>`;
-  
-  el.innerHTML = html;
-  box.appendChild(el);
-  box.scrollTop = box.scrollHeight;
+function openChat(id, title) {
+  currentChat = id;
+  document.getElementById('chat-title').textContent = title;
+  showScreen('screen-chat');
 }
 
 async function sendMessage() {
@@ -436,10 +482,25 @@ async function sendMessage() {
   const text = inp.value.trim();
   if (!text) return;
   inp.value = '';
-  await api(`/api/chats/${currentChat}/messages`, {
-    method:'POST', headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({text})
-  });
+  
+  // Добавляем сообщение визуально (локально)
+  const box = document.getElementById('messages');
+  const el = document.createElement('div');
+  el.className = 'msg mine';
+  const time = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+  el.innerHTML = `<div>${text}</div><span class="time">${time} ✓✓</span>`;
+  box.appendChild(el);
+  box.scrollTop = box.scrollHeight;
+
+  // Отправляем на сервер (если чат существует в БД)
+  if (!id.startsWith('demo')) {
+    try {
+      await api(`/api/chats/${currentChat}/messages`, {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({text})
+      });
+    } catch(e) {}
+  }
 }
 
 async function loadProfile() {
@@ -449,12 +510,7 @@ async function loadProfile() {
   document.getElementById('profile-username').textContent = '@' + me.username;
 }
 
-function showLightbox(url) {
-  document.getElementById('lightbox-img').src = url;
-  document.getElementById('lightbox').style.display = 'flex';
-}
-
 if (token) init();
 </script>
 </body>
-      </html>
+</html>
