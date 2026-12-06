@@ -10,7 +10,7 @@ from fastapi.responses import RedirectResponse, FileResponse
 from sqlalchemy.orm import Session
 from sqlalchemy import select, func, or_, update
 from jose import jwt, JWTError
-
+from pydantic import BaseModel
 from .database import Base, engine, get_db, settings, SessionLocal
 from .models import (User, Chat, ChatMember, Message, Reaction, TypingState,
                      VerificationLog, InviteLink, Transaction, Notification,
