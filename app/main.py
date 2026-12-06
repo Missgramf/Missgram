@@ -1316,3 +1316,66 @@ async def redeem_promo(data: PromoRedeemIn, db: Session = Depends(get_db),
     await notify(db, user.id, "promo_redeemed", "🎁 Промокод активирован",
                  f"+{p.amount} {'⭐' if p.kind=='stars' else 'мес. Premium'}")
     return {"ok": True, "kind": p.kind, "amount": p.amount}
+# ---------- НОВЫЕ ФУНКЦИИ АДМИНКИ ----------
+
+class GramAddIn(BaseModel):
+    amount: float
+
+@app.post("/api/admin/users/{uid}/gram/add")
+def admin_add_gram(uid: int, data: GramAddIn, db: Session = Depends(get_db), admin: User = Depends(require_admin)):
+    u = db.get(User, uid)
+    if not u: raise HTTPException(404)
+    u.gram_balance += data.amount
+    db.add(Transaction(user_id=uid, kind="admin_gram_add", amount=data.amount, currency="gram", note=f"Начислено @{admin.username}"))
+    db.commit()
+    return {"ok": True, "gram_balance": u.gram_balance}
+
+class SecondUsernameIn(BaseModel):
+    username: str
+    price: int
+
+@app.post("/api/admin/users/{uid}/second-username")
+def admin_set_second_username(uid: int, data: SecondUsernameIn, db: Session = Depends(get_db), admin: User = Depends(require_admin)):
+    u = db.get(User, uid)
+    if not u: raise HTTPException(404)
+    u.secondary_username = data.username.lstrip("@")
+    if data.price > 0:
+        u.stars_balance -= data.price
+        db.add(Transaction(user_id=uid, kind="buy_username", amount=-data.price, currency="stars", note=f"Покупка юза @{data.username}"))
+    db.commit()
+    return {"ok": True, "secondary_username": u.secondary_username}
+
+@app.post("/api/admin/chats/{cid}/inflate")
+def admin_inflate_chat(cid: int, amount: int, db: Session = Depends(get_db), admin: User = Depends(require_admin)):
+    c = db.get(Chat, cid)
+    if not c: raise HTTPException(404)
+    c.extra_subscribers += amount
+    db.commit()
+    return {"ok": True, "extra_subscribers": c.extra_subscribers}
+
+class NFTGrantInNew(BaseModel):
+    username: str
+    serial: int
+    model_name: str
+    backdrop: str
+    price: int = 0
+
+@app.post("/api/admin/nfts/grant-custom")
+async def admin_grant_nft_custom(data: NFTGrantInNew, db: Session = Depends(get_db), admin: User = Depends(require_admin)):
+    u = db.scalar(select(User).where(User.username == data.username.lstrip("@")))
+    if not u: raise HTTPException(404, "User not found")
+    
+    # Создаем или берем дефолтный NFT для этого типа
+    nft = db.scalar(select(NFT).where(NFT.name == "Custom Gift"))
+    if not nft:
+        nft = NFT(name="Custom Gift", image_url="/static/uploads/default.png", collection="Gifts")
+        db.add(nft); db.commit(); db.refresh(nft)
+
+    item = UserNFT(
+        user_id=u.id, nft_id=nft.id, serial=data.serial, 
+        price=data.price, granted_by=admin.id,
+        model_name=data.model_name, backdrop=data.backdrop
+    )
+    db.add(item); db.commit(); db.refresh(item)
+    await notify(db, u.id, "nft_received", "🖼 Вам выдали NFT", f"Модель: {data.model_name} #{data.serial}")
+    return {"ok": True}
