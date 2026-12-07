@@ -7,7 +7,6 @@
 <meta name="description" content="Missgram — мессенджер с каналами, NFT и Premium">
 <meta name="theme-color" content="#5b8def">
 <link rel="icon" type="image/svg+xml" href="/static/icon.svg">
-<link rel="manifest" href="/static/manifest.webmanifest">
 <style>
 :root{
   --bg:#0f1420;--bg-grad:radial-gradient(1200px 800px at 20% 0%,#182238 0%,#0f1420 60%);
@@ -16,139 +15,147 @@
   --text:#e8ecf4;--text-dim:#8b96ad;--border:rgba(255,255,255,.06);
   --shadow:0 8px 32px rgba(0,0,0,.35);--radius:14px;
 }
-[data-theme="light"]{
-  --bg:#f5f7fb;--bg-grad:radial-gradient(1200px 800px at 20% 0%,#e8edf8 0%,#f5f7fb 60%);
-  --panel:#fff;--panel-2:#eef1f8;--hover:#e8ecf4;--active:#dde3f0;
-  --text:#1a1f2e;--text-dim:#6b7280;--border:rgba(0,0,0,.08);
-  --accent:#4f7fe8;--accent-2:#3a6bd6;--accent-soft:rgba(79,127,232,.12);
-  --shadow:0 8px 32px rgba(0,0,0,.1);
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  background: var(--bg-grad); color: var(--text); display: grid;
+  grid-template-columns: 300px 1fr; overflow: hidden; font-size: 15px; line-height: 1.5;
 }
-*{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
-  background:var(--bg-grad);color:var(--text);display:grid;
-  grid-template-columns:300px 1fr;overflow:hidden;font-size:15px;line-height:1.5}
-::-webkit-scrollbar{width:8px}
-::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:8px}
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,.08); border-radius: 8px; }
 
-/* SIDEBAR */
-aside{background:var(--panel);border-right:1px solid var(--border);overflow-y:auto;padding-bottom:16px;backdrop-filter:blur(20px)}
-#me-btn{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;border-bottom:1px solid var(--border);transition:background .15s}
-#me-btn:hover{background:var(--hover)}
-#me-btn .name{font-size:14px;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
-aside h3{margin:20px 20px 8px;font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--text-dim);text-transform:uppercase}
-.chat-section-header{display:flex;align-items:center;justify-content:space-between;padding-right:12px}
-.chat-section-header h3{margin:20px 20px 8px}
-.chat-section-header button{padding:4px 10px;border-radius:8px;border:1px solid var(--border);background:var(--panel-2);color:var(--text);cursor:pointer;font-size:12px;transition:background .15s}
-.chat-section-header button:hover{background:var(--hover)}
-.user-item{display:flex;align-items:center;gap:10px;padding:10px 16px;cursor:pointer;transition:background .15s;border-left:3px solid transparent}
-.user-item:hover{background:var(--hover)}
-.user-item.active{background:var(--active);border-left-color:var(--accent)}
-.user-item .name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
-.user-item .name .sub{font-size:11px;color:var(--text-dim);font-weight:400}
-
-/* MAIN */
-main{display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden;min-width:0}
-#header{display:flex;align-items:center;gap:12px;padding:16px 24px;background:var(--panel);border-bottom:1px solid var(--border);font-weight:600;font-size:15px;backdrop-filter:blur(20px)}
-#header .title-wrap{flex:1;min-width:0}
-#header .title-wrap>div:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#header .chat-sub{font-size:12px;color:var(--text-dim);font-weight:400;margin-top:2px}
-#header button{background:transparent;border:1px solid var(--border);color:var(--text);border-radius:10px;cursor:pointer;transition:background .15s;flex-shrink:0}
-#header button:hover{background:var(--hover)}
-#bell-btn,#search-btn,#theme-toggle{width:36px;height:36px;font-size:16px;display:flex;align-items:center;justify-content:center;position:relative}
-#bell-badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;background:#ff5858;color:#fff;border-radius:10px;font-size:10px;font-weight:700;display:none;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(255,88,88,.5)}
-#bell-badge.show{display:flex}
-#channel-settings-btn{margin-left:auto;padding:4px 10px;font-size:12px;display:none}
-#channel-settings-btn.show{display:inline-block}
-#menu-btn{display:none!important}
-
-#search-bar{display:none;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--border)}
-#search-bar.show{display:flex;gap:8px;align-items:center}
-#search-bar input{flex:1;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;outline:none}
-#search-results{display:none;max-height:40vh;overflow-y:auto;background:var(--panel);border-bottom:1px solid var(--border)}
-#search-results.show{display:block}
-.search-result{padding:10px 16px;border-bottom:1px solid var(--border);cursor:pointer}
-.search-result:hover{background:var(--hover)}
-.search-result .meta{font-size:11px;color:var(--text-dim);margin-bottom:2px}
-
-#pinned-banner{display:none;padding:8px 16px;background:var(--panel-2);border-bottom:1px solid var(--border);font-size:13px;cursor:pointer}
-#pinned-banner.show{display:block}
-#typing-bar{padding:0 24px;font-size:12px;color:var(--accent-2);height:22px;background:var(--panel);display:flex;align-items:center;gap:6px}
-.dots{display:inline-flex;gap:3px}
-.dots span{width:4px;height:4px;border-radius:50%;background:var(--accent-2);animation:bounce 1.2s infinite}
-.dots span:nth-child(2){animation-delay:.15s}
-.dots span:nth-child(3){animation-delay:.3s}
-@keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
-
-#messages{flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:70%;padding:10px 14px;border-radius:var(--radius);background:var(--panel-2);position:relative;animation:msgIn .25s ease-out;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-.msg.mine{align-self:flex-end;background:linear-gradient(135deg,#4f7fe8,#6a9bff);box-shadow:0 4px 14px rgba(91,141,239,.25)}
-@keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.msg .meta{font-size:11px;opacity:.55;margin-bottom:3px;font-weight:500;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.msg .text{word-wrap:break-word;white-space:pre-wrap}
-.msg img.media{max-width:100%;max-height:320px;border-radius:10px;display:block;margin-top:8px;cursor:zoom-in}
-.msg .reactions{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
-.reaction{background:rgba(0,0,0,.25);padding:3px 9px;border-radius:12px;font-size:13px;cursor:pointer;user-select:none;border:1px solid transparent}
-.reaction:hover{background:rgba(0,0,0,.4)}
-.reaction.mine{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.15)}
-
-/* badges */
-.verified{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;font-size:10px;font-weight:900;color:#fff;vertical-align:middle;margin-left:4px;line-height:1;transform:translateY(-1px);position:relative}
-.verified.hold{background:linear-gradient(135deg,#8b96ad,#aab4c9)}
-.verified.major{background:linear-gradient(135deg,#f0c040,#ffd966);box-shadow:0 1px 6px rgba(240,192,64,.5)}
-.verified.telegram{background:linear-gradient(135deg,#229ED9,#1a7fb3);box-shadow:0 1px 6px rgba(34,158,217,.5)}
-.verified.creator{background:linear-gradient(135deg,#229ED9,#ffd966);box-shadow:0 1px 8px rgba(255,217,102,.6)}
-.verified.creator::after{content:"👑";position:absolute;top:-6px;right:-6px;font-size:9px}
-.premium-badge{display:inline-flex;align-items:center;justify-content:center;padding:1px 7px;border-radius:8px;font-size:10px;font-weight:700;background:linear-gradient(135deg,#ffd966,#f0a020);color:#4a2e00;margin-left:6px;box-shadow:0 1px 4px rgba(240,160,32,.4);vertical-align:middle;line-height:1.4}
-.premium-badge::before{content:"⭐";margin-right:3px;font-size:9px}
-.emoji-status{margin-left:6px;font-size:14px;vertical-align:middle}
-.scam-badge{display:inline-flex;align-items:center;justify-content:center;padding:1px 7px;border-radius:6px;font-size:10px;font-weight:800;background:linear-gradient(135deg,#ff4d4d,#cc0000);color:#fff;margin-left:6px;vertical-align:middle;text-transform:uppercase}
-.scam-badge::before{content:"🚩";margin-right:3px;font-size:9px}
-
-/* avatars */
-.avatar{width:32px;height:32px;border-radius:50%;object-fit:cover;background:var(--panel-2);flex-shrink:0;border:1px solid var(--border)}
-.avatar.sm{width:22px;height:22px}
-.avatar.lg{width:96px;height:96px}
-.online-dot{position:absolute;bottom:0;right:0;width:10px;height:10px;border-radius:50%;background:#6ee7a7;border:2px solid var(--panel)}
-
-/* composer */
-#composer{display:flex;gap:10px;padding:14px 20px;background:var(--panel);border-top:1px solid var(--border);align-items:center}
-#composer input[type=text]{flex:1;padding:12px 16px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:15px;outline:none}
-#composer button{padding:12px 22px;border:none;border-radius:12px;background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
-
-/* auth */
-#auth{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg-grad);z-index:100}
-.auth-card{width:360px;padding:36px 32px;background:var(--panel);border-radius:22px;box-shadow:var(--shadow);border:1px solid var(--border);animation:cardIn .5s cubic-bezier(.16,1,.3,1)}
-@keyframes cardIn{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-.auth-card h2{margin:0 0 6px;font-size:24px;font-weight:700;color:#fff}
-.auth-card .subtitle{color:var(--text-dim);font-size:13px;margin-bottom:24px}
-.auth-field{margin-bottom:12px}
-.auth-field input{width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:15px;outline:none}
-.auth-btn{width:100%;padding:13px;border:none;border-radius:12px;background:var(--accent);color:#fff;font-size:15px;font-weight:600;cursor:pointer;margin-top:8px}
-.auth-toggle{display:block;text-align:center;margin-top:16px;color:var(--accent-2);font-size:13px;cursor:pointer}
-
-/* modals */
-.modal-backdrop{position:fixed;inset:0;background:rgba(8,10,18,.75);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:60;padding:12px}
-.modal-backdrop.show{display:flex}
-.modal{width:420px;max-width:100%;background:var(--panel);border-radius:20px;padding:28px;border:1px solid var(--border);box-shadow:var(--shadow);max-height:90vh;overflow-y:auto;animation:cardIn .3s cubic-bezier(.16,1,.3,1)}
-.modal h3{margin:0 0 16px;font-size:20px}
-.profile-field{margin-bottom:12px}
-.profile-field label{display:block;font-size:12px;color:var(--text-dim);margin-bottom:6px;text-transform:uppercase}
-.profile-field input,.profile-field textarea{width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;outline:none}
-.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
-.btn-primary{background:var(--accent);color:#fff;padding:10px 18px;border:none;border-radius:10px;cursor:pointer;font-weight:600}
-.btn-secondary{background:var(--panel-2);color:var(--text);padding:10px 18px;border:none;border-radius:10px;cursor:pointer;font-weight:600}
-
-@media (max-width:768px){
-  body{grid-template-columns:1fr}
-  aside{position:fixed;top:0;left:0;bottom:0;width:82vw;max-width:320px;z-index:40;transform:translateX(-100%);transition:transform .3s cubic-bezier(.16,1,.3,1)}
-  aside.open{transform:translateX(0)}
-  #menu-btn{display:block !important}
-  #sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:35}
-  #sidebar-overlay.show{display:block}
+/* ---------- SIDEBAR ---------- */
+aside {
+  background: var(--panel); border-right: 1px solid var(--border);
+  overflow-y: auto; padding-bottom: 16px; backdrop-filter: blur(20px);
 }
-#menu-btn{display:none}
+#me-btn {
+  display: flex; align-items: center; gap: 10px; padding: 12px 16px;
+  cursor: pointer; border-bottom: 1px solid var(--border); transition: background .15s;
+}
+#me-btn:hover { background: var(--hover); }
+#me-btn .name { font-size: 14px; font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+aside h3 {
+  margin: 20px 20px 8px; font-size: 11px; font-weight: 600; letter-spacing: .08em;
+  color: var(--text-dim); text-transform: uppercase;
+}
+.user-item {
+  padding: 11px 20px; cursor: pointer; transition: background .15s, transform .15s;
+  border-left: 3px solid transparent; font-size: 14px; display: flex; align-items: center; gap: 10px;
+}
+.user-item:hover { background: var(--hover); }
+.user-item.active { background: var(--active); border-left-color: var(--accent); }
+
+/* ---------- CREATOR STYLE ---------- */
+.creator-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.1;
+}
+.creator-bg-icon {
+  position: absolute;
+  left: -15px; top: 50%; transform: translateY(-50%);
+  font-size: 42px;
+  opacity: 0.08;
+  z-index: 0;
+  user-select: none;
+  pointer-events: none;
+}
+.creator-name {
+  position: relative; z-index: 1;
+  color: #ffd966 !important;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(255,217,102,0.3);
+}
+.creator-sub {
+  position: relative; z-index: 1;
+  font-size: 9px;
+  color: #ffb347;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+/* ---------- MAIN ---------- */
+main {
+  display: flex; flex-direction: column; background: var(--bg);
+  position: relative; overflow: hidden;
+}
+#header {
+  padding: 16px 24px; background: var(--panel); border-bottom: 1px solid var(--border);
+  font-weight: 600; font-size: 15px; backdrop-filter: blur(20px);
+  display: flex; align-items: center;
+}
+#messages {
+  flex: 1; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 10px;
+}
+.msg {
+  max-width: 70%; padding: 10px 14px; border-radius: var(--radius);
+  background: var(--panel-2); position: relative; animation: msgIn 0.25s ease-out;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.msg.mine {
+  align-self: flex-end; background: linear-gradient(135deg, #4f7fe8, #6a9bff);
+  box-shadow: 0 4px 14px rgba(91, 141, 239, 0.25);
+}
+@keyframes msgIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.msg .meta { font-size: 11px; opacity: 0.55; margin-bottom: 3px; font-weight: 500; }
+.msg .text { word-wrap: break-word; white-space: pre-wrap; }
+.msg img.media { max-width: 100%; max-height: 320px; border-radius: 10px; display: block; margin-top: 8px; cursor: zoom-in; }
+
+#composer {
+  display: flex; gap: 10px; padding: 14px 20px; background: var(--panel);
+  border-top: 1px solid var(--border); align-items: center;
+}
+#composer input[type=text] {
+  flex: 1; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--text); font-size: 15px; outline: none; transition: border-color 0.15s;
+}
+#composer input[type=text]:focus { border-color: var(--accent); }
+#composer button {
+  padding: 12px 22px; border: none; border-radius: 12px; background: var(--accent);
+  color: #fff; font-weight: 600; cursor: pointer; transition: background 0.15s;
+}
+#composer button:hover { background: var(--accent-2); }
+
+/* ---------- AUTH ---------- */
+#auth {
+  position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: var(--bg-grad); z-index: 100; transition: opacity 0.4s ease, visibility 0.4s;
+}
+#auth.hidden { opacity: 0; visibility: hidden; }
+.auth-card {
+  width: 360px; padding: 36px 32px; background: var(--panel); border-radius: 22px;
+  box-shadow: var(--shadow); border: 1px solid var(--border); animation: cardIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes cardIn { from { opacity: 0; transform: translateY(20px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.auth-card h2 {
+  margin: 0 0 6px; font-size: 24px; font-weight: 700;
+  background: linear-gradient(135deg, #fff, #b0c4ff);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.auth-card .subtitle { color: var(--text-dim); font-size: 13px; margin-bottom: 24px; }
+.auth-field { margin-bottom: 12px; }
+.auth-field input {
+  width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--text); font-size: 15px; outline: none;
+}
+.auth-field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.auth-btn {
+  width: 100%; padding: 13px; border: none; border-radius: 12px;
+  background: linear-gradient(135deg, #4f7fe8, #6a9bff); color: #fff; font-size: 15px;
+  font-weight: 600; cursor: pointer; margin-top: 8px;
+}
+.auth-toggle { display: block; text-align: center; margin-top: 16px; color: var(--accent-2); font-size: 13px; cursor: pointer; }
+
+.avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; background: var(--panel-2); flex-shrink: 0; }
+#lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.9); display: none; align-items: center; justify-content: center; z-index: 200; }
+#lightbox img { max-width: 90vw; max-height: 90vh; }
 </style>
 </head>
 <body>
@@ -165,33 +172,18 @@ main{display:flex;flex-direction:column;background:var(--bg);position:relative;o
 </div>
 
 <aside>
-  <div id="me-btn" onclick="openMyProfile()">
+  <div id="me-btn">
     <img class="avatar" id="me-avatar" src="">
     <div class="name" id="me-name">Загрузка...</div>
   </div>
-  <div style="padding:8px 16px;font-size:13px;border-bottom:1px solid var(--border);display:flex;gap:12px">
-    <span style="color:#ffd966">⭐ <b id="me-stars">0</b></span>
-    <span style="color:#6ee7a7">💎 <b id="me-gram">0.00</b></span>
-  </div>
-  <h3>Пользователи</h3><div id="users"></div>
-  <div class="chat-section-header">
-    <h3>Чаты</h3>
-    <button onclick="createChannel()">+ канал</button>
-  </div>
+  <h3>Пользователи</h3>
+  <div id="users"></div>
+  <h3>Чаты</h3>
   <div id="chats"></div>
 </aside>
-<div id="sidebar-overlay" onclick="toggleSidebar(false)"></div>
 
 <main>
-  <div id="header">
-    <button id="menu-btn" onclick="toggleSidebar(true)">☰</button>
-    <div class="title-wrap">
-      <div id="header-title">Выбери чат</div>
-      <div class="chat-sub" id="header-sub"></div>
-    </div>
-    <button id="theme-toggle" onclick="toggleTheme()">🌙</button>
-  </div>
-  <div id="typing-bar"></div>
+  <div id="header">Выбери чат</div>
   <div id="messages"></div>
   <div id="composer" style="display:none">
     <input type="text" id="msg-input" placeholder="Написать сообщение..." onkeydown="if(event.key==='Enter') sendMessage()">
@@ -199,33 +191,14 @@ main{display:flex;flex-direction:column;background:var(--bg);position:relative;o
   </div>
 </main>
 
-<div id="lightbox" onclick="this.style.display='none'" style="position:fixed;inset:0;background:rgba(0,0,0,0.9);display:none;align-items:center;justify-content:center;z-index:100"><img id="lightbox-img" style="max-width:95vw;max-height:95vh;"></div>
-
-<div class="modal-backdrop" id="profile-modal">
-  <div class="modal">
-    <h3>Мой профиль</h3>
-    <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px">
-      <img class="avatar lg" id="pe-avatar" src="">
-      <div>
-        <div id="pe-name" style="font-size:18px;font-weight:bold"></div>
-        <div id="pe-username" style="color:var(--text-dim)"></div>
-      </div>
-    </div>
-    <div class="profile-field"><label>О себе</label><textarea id="pe-bio" rows="3"></textarea></div>
-    <div class="modal-actions">
-      <button class="btn-secondary" onclick="document.getElementById('profile-modal').classList.remove('show')">Закрыть</button>
-      <button class="btn-primary" onclick="saveProfile()">Сохранить</button>
-    </div>
-  </div>
-</div>
+<div id="lightbox" onclick="this.style.display='none'"><img id="lightbox-img"></div>
 
 <script>
 let token = localStorage.getItem('token');
 let me = null;
 let currentChat = null;
 let ws = null;
-let allChats = [];
-const userNames = new Map();
+let usersMap = {};
 
 const DEFAULT_AVATAR = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect fill="#202a3d" width="40" height="40"/><circle cx="20" cy="15" r="7" fill="#5b8def"/><path fill="#5b8def" d="M6 36c0-7.7 6.3-14 14-14s14 6.3 14 14z"/></svg>');
 
@@ -255,15 +228,24 @@ function logout() { localStorage.removeItem('token'); location.reload(); }
 
 async function init() {
   if(!token) { document.getElementById('auth').style.display = 'flex'; return; }
-  document.getElementById('auth').style.display = 'none';
+  document.getElementById('auth').classList.add('hidden');
   try {
     me = await api('/api/me');
     document.getElementById('me-avatar').src = safeUrl(me.avatar_thumb_url);
-    document.getElementById('me-name').textContent = '@' + me.username;
-    document.getElementById('me-stars').textContent = me.stars_balance || 0;
-    document.getElementById('me-gram').textContent = (me.gram_balance || 0).toFixed(2);
-    await loadChats();
+    
+    if (me.is_creator) {
+      document.getElementById('me-name').innerHTML = `
+        <div class="creator-wrap">
+          <div class="creator-bg-icon">✈️</div>
+          <div class="creator-name">@${escape(me.username)}</div>
+          <div class="creator-sub">Создатель Missgram</div>
+        </div>`;
+    } else {
+      document.getElementById('me-name').textContent = '@' + me.username;
+    }
+
     await loadUsers();
+    await loadChats();
   } catch(e) { logout(); }
 }
 
@@ -272,24 +254,36 @@ async function loadUsers() {
   const el = document.getElementById('users');
   el.innerHTML = '';
   users.forEach(u => {
-    userNames.set(u.id, u.username);
+    usersMap[u.id] = u;
     if(u.id === me.id) return;
+    
     const d = document.createElement('div');
     d.className = 'user-item';
-    d.innerHTML = `<img class="avatar sm" src="${safeUrl(u.avatar_thumb_url)}"><div class="name">@${u.username}</div>`;
+    
+    let nameHtml = `@${escape(u.username)}`;
+    if (u.is_creator) {
+      nameHtml = `
+        <div class="creator-wrap">
+          <div class="creator-bg-icon">✈️</div>
+          <div class="creator-name">@${escape(u.username)}</div>
+          <div class="creator-sub">Создатель Missgram</div>
+        </div>`;
+    }
+
+    d.innerHTML = `<img class="avatar" src="${safeUrl(u.avatar_thumb_url)}"> <span>${nameHtml}</span>`;
     d.onclick = () => openDirect(u.id);
     el.appendChild(d);
   });
 }
 
 async function loadChats() {
-  allChats = await api('/api/chats');
+  const chats = await api('/api/chats');
   const el = document.getElementById('chats');
   el.innerHTML = '';
-  allChats.forEach(c => {
+  chats.forEach(c => {
     const d = document.createElement('div');
     d.className = 'user-item';
-    d.innerHTML = `<div class="avatar sm" style="display:flex;align-items:center;justify-content:center;font-size:16px">${c.is_channel?'📢':'💬'}</div><div class="name">${escape(c.title||'Личный чат')}</div>`;
+    d.textContent = c.title || `Чат #${c.id}`;
     d.onclick = () => openChat(c.id, c.title);
     el.appendChild(d);
   });
@@ -297,16 +291,21 @@ async function loadChats() {
 
 async function openDirect(userId) {
   const chat = await api('/api/chats/direct/' + userId, {method:'POST'});
-  await loadChats();
-  openChat(chat.id, chat.title);
+  openChat(chat.id, chat.title || `Личный чат #${chat.id}`);
 }
 
 async function openChat(id, title) {
   currentChat = id;
-  document.getElementById('header-title').textContent = title || 'Чат';
+  
+  // Проверяем, является ли собеседник создателем (для личных чатов)
+  let headerHtml = escape(title || `Чат #${id}`);
+  if (id === currentChat && usersMap) {
+    const creator = Object.values(usersMap).find(u => u.is_creator);
+    // Если это личный чат с создателем, можно кастомизировать заголовок
+  }
+  document.getElementById('header').innerHTML = headerHtml;
   document.getElementById('composer').style.display = 'flex';
   document.getElementById('messages').innerHTML = '';
-  if (window.innerWidth <= 768) toggleSidebar(false);
 
   const msgs = await api(`/api/chats/${id}/messages`);
   msgs.forEach(m => addMessage(m));
@@ -326,12 +325,22 @@ function addMessage(m) {
   const el = document.createElement('div');
   el.className = 'msg ' + (m.sender_id === me.id ? 'mine' : '');
   el.id = 'm-'+m.id;
-  let html = '';
-  if (m.sender_id !== me.id) html += `<div class="meta">@${userNames.get(m.sender_id) || 'user'}</div>`;
+  
+  const sender = usersMap[m.sender_id] || { username: 'user #' + m.sender_id };
+  
+  let nameHtml = `@${escape(sender.username)}`;
+  if (sender.is_creator) {
+    nameHtml = `
+      <div class="creator-wrap" style="display:inline-flex;">
+        <div class="creator-bg-icon" style="font-size:24px;left:-8px;">✈️</div>
+        <span class="creator-name">@${escape(sender.username)}</span>
+      </div>`;
+  }
+
+  let html = `<div class="meta">${nameHtml} · ${new Date(m.created_at).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}</div>`;
   if (m.text) html += `<div class="text">${escape(m.text)}</div>`;
-  if (m.media_url) html += `<img class="media" src="${safeUrl(m.media_url)}">`;
-  const time = new Date(m.created_at).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
-  html += `<div class="meta" style="margin-top:4px;justify-content:flex-end">${time}</div>`;
+  if (m.media_url) html += `<img class="media" src="${safeUrl(m.media_url)}" onclick="showLightbox('${safeUrl(m.media_url)}')">`;
+  
   el.innerHTML = html;
   box.appendChild(el);
   box.scrollTop = box.scrollHeight;
@@ -345,34 +354,9 @@ async function sendMessage() {
   await api(`/api/chats/${currentChat}/messages`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({text})});
 }
 
-async function openMyProfile() {
-  const u = await api('/api/me');
-  document.getElementById('pe-avatar').src = safeUrl(u.avatar_thumb_url);
-  document.getElementById('pe-name').textContent = u.username;
-  document.getElementById('pe-username').textContent = '@' + u.username;
-  document.getElementById('pe-bio').value = u.bio || '';
-  document.getElementById('profile-modal').classList.add('show');
-}
-async function saveProfile() {
-  const bio = document.getElementById('pe-bio').value.trim();
-  await api('/api/me/profile', {method:'PATCH', headers:{'Content-Type':'application/json'}, body: JSON.stringify({bio})});
-  document.getElementById('profile-modal').classList.remove('show');
-}
-
-function toggleSidebar(open) {
-  document.querySelector('aside').classList.toggle('open', open);
-  document.getElementById('sidebar-overlay').classList.toggle('show', open);
-}
-function toggleTheme() {
-  document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme')==='light'?'dark':'light');
-  document.getElementById('theme-toggle').textContent = document.documentElement.getAttribute('data-theme')==='light'?'☀️':'🌙';
-}
-
-async function createChannel() {
-  const title = prompt('Название канала:');
-  if (!title) return;
-  await api('/api/channels', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({title})});
-  loadChats();
+function showLightbox(url) {
+  document.getElementById('lightbox-img').src = url;
+  document.getElementById('lightbox').style.display = 'flex';
 }
 
 init();
