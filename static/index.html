@@ -3,330 +3,363 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Admin · Missgram</title>
+<title>Missgram</title>
+<meta name="description" content="Missgram — мессенджер с каналами, NFT и Premium">
+<meta name="theme-color" content="#5b8def">
+<link rel="icon" type="image/svg+xml" href="/static/icon.svg">
 <style>
-:root {
-  --bg1: #0f1420;
-  --bg2: #182238;
-  --glass: rgba(26, 33, 48, 0.6);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-hover: rgba(255, 255, 255, 0.05);
-  --text: #ffffff;
-  --text-dim: #8b96ad;
-  --accent: #5b8def;
-  --accent-hover: #6a9bff;
-  --danger: #ff4d4d;
-  --success: #32d74b;
-  --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+:root{
+  --bg:#0f1420;--bg-grad:radial-gradient(1200px 800px at 20% 0%,#182238 0%,#0f1420 60%);
+  --panel:#1a2130;--panel-2:#202a3d;--hover:#26324a;--active:#2f3f5c;
+  --accent:#5b8def;--accent-2:#6a9bff;--accent-soft:rgba(91,141,239,.15);
+  --text:#e8ecf4;--text-dim:#8b96ad;--border:rgba(255,255,255,.06);
+  --shadow:0 8px 32px rgba(0,0,0,.35);--radius:14px;
 }
-[data-theme="light"] {
-  --bg1: #e0e7ff;
-  --bg2: #f5f7fb;
-  --glass: rgba(255, 255, 255, 0.6);
-  --glass-border: rgba(0, 0, 0, 0.1);
-  --glass-hover: rgba(0, 0, 0, 0.03);
-  --text: #1a1f2e;
-  --text-dim: #6b7280;
-  --accent: #4f7fe8;
-  --accent-hover: #3a6bd6;
-  --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
-}
-
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
 body {
-  margin: 0; padding: 20px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: linear-gradient(135deg, var(--bg1), var(--bg2));
-  background-attachment: fixed; color: var(--text);
-  min-height: 100vh; transition: background 0.3s, color 0.3s;
+  margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  background: var(--bg-grad); color: var(--text); display: grid;
+  grid-template-columns: 300px 1fr; overflow: hidden; font-size: 15px; line-height: 1.5;
+}
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,.08); border-radius: 8px; }
+
+/* ---------- SIDEBAR ---------- */
+aside {
+  background: var(--panel); border-right: 1px solid var(--border);
+  overflow-y: auto; padding-bottom: 16px; backdrop-filter: blur(20px);
+}
+#me-btn {
+  display: flex; align-items: center; gap: 10px; padding: 12px 16px;
+  cursor: pointer; border-bottom: 1px solid var(--border); transition: background .15s;
+}
+#me-btn:hover { background: var(--hover); }
+#me-btn .name { font-size: 14px; font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+aside h3 {
+  margin: 20px 20px 8px; font-size: 11px; font-weight: 600; letter-spacing: .08em;
+  color: var(--text-dim); text-transform: uppercase;
+}
+.user-item {
+  padding: 11px 20px; cursor: pointer; transition: background .15s, transform .15s;
+  border-left: 3px solid transparent; font-size: 14px; display: flex; align-items: center; gap: 10px;
+}
+.user-item:hover { background: var(--hover); }
+.user-item.active { background: var(--active); border-left-color: var(--accent); }
+
+/* ---------- CREATOR STYLE ---------- */
+.creator-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.1;
+}
+.creator-bg-icon {
+  position: absolute;
+  left: -15px; top: 50%; transform: translateY(-50%);
+  font-size: 42px;
+  opacity: 0.08;
+  z-index: 0;
+  user-select: none;
+  pointer-events: none;
+}
+.creator-name {
+  position: relative; z-index: 1;
+  color: #ffd966 !important;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(255,217,102,0.3);
+}
+.creator-sub {
+  position: relative; z-index: 1;
+  font-size: 9px;
+  color: #ffb347;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 800;
+  margin-top: 2px;
 }
 
-/* --- СТЕКЛО (Glassmorphism) --- */
-.glass {
-  background: var(--glass);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--glass-border);
-  border-radius: 20px;
-  box-shadow: var(--shadow);
+/* ---------- MAIN ---------- */
+main {
+  display: flex; flex-direction: column; background: var(--bg);
+  position: relative; overflow: hidden;
 }
-
-/* --- ШАПКА --- */
-.top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.5px; text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
-.theme-toggle {
-  background: var(--glass); border: 1px solid var(--glass-border); color: var(--text);
-  padding: 10px 16px; border-radius: 12px; cursor: pointer; font-size: 16px;
-  backdrop-filter: blur(10px); transition: 0.2s;
+#header {
+  padding: 16px 24px; background: var(--panel); border-bottom: 1px solid var(--border);
+  font-weight: 600; font-size: 15px; backdrop-filter: blur(20px);
+  display: flex; align-items: center;
 }
-.theme-toggle:hover { background: var(--glass-hover); }
-
-/* --- ВКЛАДКИ --- */
-.tabs { display: flex; gap: 10px; margin-bottom: 20px; }
-.tab {
-  flex: 1; text-align: center; padding: 14px; border-radius: 16px;
-  background: var(--glass); border: 1px solid var(--glass-border);
-  cursor: pointer; font-weight: 600; font-size: 15px; transition: 0.3s;
-  backdrop-filter: blur(10px);
+#messages {
+  flex: 1; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 10px;
 }
-.tab.active { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 4px 15px rgba(91,141,239,0.4); }
-.tab:not(.active):hover { background: var(--glass-hover); }
-
-/* --- СТАТИСТИКА --- */
-.stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
-.stat-card { padding: 16px; text-align: center; }
-.stat-value { font-size: 28px; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
-.stat-label { font-size: 12px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; }
-
-/* --- КАРТОЧКИ ПОЛЬЗОВАТЕЛЕЙ --- */
-.user-card { padding: 16px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 12px; }
-.user-header { display: flex; justify-content: space-between; align-items: center; }
-.user-name { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-.user-balance { font-size: 13px; font-weight: 600; background: rgba(0,0,0,0.2); padding: 4px 10px; border-radius: 8px; }
-.badge { padding: 2px 8px; border-radius: 6px; font-size: 10px; font-weight: bold; text-transform: uppercase; }
-.badge.admin { background: rgba(91,141,239,0.2); color: var(--accent); }
-.badge.banned { background: rgba(255,77,77,0.2); color: var(--danger); }
-
-/* --- КНОПКИ --- */
-.actions-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
-.btn {
-  padding: 10px; border: 1px solid var(--glass-border); border-radius: 12px;
-  background: var(--glass); color: var(--text); font-size: 13px; font-weight: 600;
-  cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px;
+.msg {
+  max-width: 70%; padding: 10px 14px; border-radius: var(--radius);
+  background: var(--panel-2); position: relative; animation: msgIn 0.25s ease-out;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
 }
-.btn:hover { background: var(--glass-hover); transform: translateY(-1px); }
-.btn:active { transform: translateY(1px); }
-.btn-blue { background: rgba(91,141,239,0.15); color: var(--accent); border-color: rgba(91,141,239,0.3); }
-.btn-blue:hover { background: rgba(91,141,239,0.3); }
-.btn-red { background: rgba(255,77,77,0.15); color: var(--danger); border-color: rgba(255,77,77,0.3); }
-.btn-red:hover { background: rgba(255,77,77,0.3); }
-.btn-green { background: rgba(50,215,75,0.15); color: var(--success); border-color: rgba(50,215,75,0.3); }
-
-/* --- МОДАЛКИ --- */
-.modal-bg {
-  position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(5px);
-  display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px;
+.msg.mine {
+  align-self: flex-end; background: linear-gradient(135deg, #4f7fe8, #6a9bff);
+  box-shadow: 0 4px 14px rgba(91, 141, 239, 0.25);
 }
-.modal-bg.show { display: flex; }
-.modal { width: 100%; max-width: 400px; padding: 24px; animation: slideUp 0.3s ease; }
-@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-.modal h3 { margin: 0 0 16px; font-size: 20px; }
-.input-group { margin-bottom: 12px; }
-.input-group label { display: block; font-size: 12px; color: var(--text-dim); margin-bottom: 6px; }
-.input-group input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.2); color: var(--text); font-size: 15px; outline: none; }
-.input-group input:focus { border-color: var(--accent); }
-.modal-actions { display: flex; gap: 10px; margin-top: 20px; }
-.modal-actions button { flex: 1; padding: 12px; border-radius: 10px; border: none; font-weight: 600; cursor: pointer; }
+@keyframes msgIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.msg .meta { font-size: 11px; opacity: 0.55; margin-bottom: 3px; font-weight: 500; }
+.msg .text { word-wrap: break-word; white-space: pre-wrap; }
+.msg img.media { max-width: 100%; max-height: 320px; border-radius: 10px; display: block; margin-top: 8px; cursor: zoom-in; }
+
+#composer {
+  display: flex; gap: 10px; padding: 14px 20px; background: var(--panel);
+  border-top: 1px solid var(--border); align-items: center;
+}
+#composer input[type=text] {
+  flex: 1; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--text); font-size: 15px; outline: none; transition: border-color 0.15s;
+}
+#composer input[type=text]:focus { border-color: var(--accent); }
+#composer button {
+  padding: 12px 22px; border: none; border-radius: 12px; background: var(--accent);
+  color: #fff; font-weight: 600; cursor: pointer; transition: background 0.15s;
+}
+#composer button:hover { background: var(--accent-2); }
+
+/* ---------- AUTH ---------- */
+#auth {
+  position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: var(--bg-grad); z-index: 100; transition: opacity 0.4s ease, visibility 0.4s;
+}
+#auth.hidden { opacity: 0; visibility: hidden; }
+.auth-card {
+  width: 360px; padding: 36px 32px; background: var(--panel); border-radius: 22px;
+  box-shadow: var(--shadow); border: 1px solid var(--border); animation: cardIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes cardIn { from { opacity: 0; transform: translateY(20px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.auth-card h2 {
+  margin: 0 0 6px; font-size: 24px; font-weight: 700;
+  background: linear-gradient(135deg, #fff, #b0c4ff);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.auth-card .subtitle { color: var(--text-dim); font-size: 13px; margin-bottom: 24px; }
+.auth-field { margin-bottom: 12px; }
+.auth-field input {
+  width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--text); font-size: 15px; outline: none;
+}
+.auth-field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.auth-btn {
+  width: 100%; padding: 13px; border: none; border-radius: 12px;
+  background: linear-gradient(135deg, #4f7fe8, #6a9bff); color: #fff; font-size: 15px;
+  font-weight: 600; cursor: pointer; margin-top: 8px;
+}
+.auth-toggle { display: block; text-align: center; margin-top: 16px; color: var(--accent-2); font-size: 13px; cursor: pointer; }
+
+.avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; background: var(--panel-2); flex-shrink: 0; }
+#lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.9); display: none; align-items: center; justify-content: center; z-index: 200; }
+#lightbox img { max-width: 90vw; max-height: 90vh; }
 </style>
 </head>
 <body>
 
-<div class="top-bar">
-  <h1>⚙️ Admin Panel</h1>
-  <button class="theme-toggle" onclick="toggleTheme()">🌙/☀️</button>
-</div>
-
-<div class="tabs">
-  <div class="tab active" onclick="switchTab('users', this)">👥 Пользователи</div>
-  <div class="tab" onclick="switchTab('chats', this)">📢 Каналы</div>
-</div>
-
-<div id="tab-users">
-  <div class="stats-grid" id="stats"></div>
-  <div id="users-list"></div>
-</div>
-
-<div id="tab-chats" style="display:none">
-  <div id="chats-list"></div>
-</div>
-
-<!-- Модалки -->
-<div class="modal-bg" id="modal-gram">
-  <div class="modal glass">
-    <h3>💎 Начислить TON</h3>
-    <div class="input-group"><label>Сумма</label><input id="in-gram" type="number" placeholder="10.5"></div>
-    <div class="modal-actions">
-      <button class="btn" onclick="closeModal('modal-gram')">Отмена</button>
-      <button class="btn-blue" onclick="doAddGram()">Начислить</button>
-    </div>
+<div id="auth">
+  <div class="auth-card">
+    <h2>Missgram</h2>
+    <div class="subtitle">Войди, чтобы начать общение</div>
+    <div class="auth-field"><input id="auth-user" placeholder="username"></div>
+    <div class="auth-field"><input id="auth-pass" type="password" placeholder="пароль"></div>
+    <button class="auth-btn" onclick="doAuth(false)">Войти</button>
+    <a class="auth-toggle" onclick="doAuth(true)">Нет аккаунта? Зарегистрироваться</a>
   </div>
 </div>
 
-<div class="modal-bg" id="modal-username">
-  <div class="modal glass">
-    <h3>👤 Выдать 2-й ЮЗ</h3>
-    <div class="input-group"><label>Юзернейм</label><input id="in-secname" placeholder="vip_user"></div>
-    <div class="input-group"><label>Стоимость (⭐, 0 - бесплатно)</label><input id="in-secprice" type="number" value="0"></div>
-    <div class="modal-actions">
-      <button class="btn" onclick="closeModal('modal-username')">Отмена</button>
-      <button class="btn-blue" onclick="doSecName()">Выдать</button>
-    </div>
+<aside>
+  <div id="me-btn">
+    <img class="avatar" id="me-avatar" src="">
+    <div class="name" id="me-name">Загрузка...</div>
   </div>
-</div>
+  <h3>Пользователи</h3>
+  <div id="users"></div>
+  <h3>Чаты</h3>
+  <div id="chats"></div>
+</aside>
 
-<div class="modal-bg" id="modal-nft">
-  <div class="modal glass">
-    <h3>🖼 Выдать NFT</h3>
-    <div class="input-group"><label>Номер (#)</label><input id="in-nft-serial" type="number" value="1"></div>
-    <div class="input-group"><label>Модель</label><input id="in-nft-model" placeholder="Quasar"></div>
-    <div class="input-group"><label>Фон</label><input id="in-nft-backdrop" placeholder="Black"></div>
-    <div class="modal-actions">
-      <button class="btn" onclick="closeModal('modal-nft')">Отмена</button>
-      <button class="btn-blue" onclick="doNFT()">Выдать</button>
-    </div>
+<main>
+  <div id="header">Выбери чат</div>
+  <div id="messages"></div>
+  <div id="composer" style="display:none">
+    <input type="text" id="msg-input" placeholder="Написать сообщение..." onkeydown="if(event.key==='Enter') sendMessage()">
+    <button onclick="sendMessage()">Отправить</button>
   </div>
-</div>
+</main>
 
-<div class="modal-bg" id="modal-inflate">
-  <div class="modal glass">
-    <h3>📈 Накрутить подписчиков</h3>
-    <div class="input-group"><label>Сколько добавить?</label><input id="in-inflate" type="number" value="1000"></div>
-    <div class="modal-actions">
-      <button class="btn" onclick="closeModal('modal-inflate')">Отмена</button>
-      <button class="btn-blue" onclick="doInflate()">Накрутить</button>
-    </div>
-  </div>
-</div>
+<div id="lightbox" onclick="this.style.display='none'"><img id="lightbox-img"></div>
 
 <script>
-const token = localStorage.getItem('token');
-if (!token) document.body.innerHTML = '<div style="text-align:center;padding:50px"><h2>Нет доступа</h2><a href="/static/index.html" style="color:var(--accent)">Войти</a></div>';
+let token = localStorage.getItem('token');
+let me = null;
+let currentChat = null;
+let ws = null;
+let usersMap = {};
 
-let targetUid = null;
-let targetCid = null;
-
-// Тема
-const savedTheme = localStorage.getItem('admin_theme') || 'dark';
-document.documentElement.setAttribute('data-theme', savedTheme);
-function toggleTheme() {
-  const cur = document.documentElement.getAttribute('data-theme');
-  const next = cur === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', next);
-  localStorage.setItem('admin_theme', next);
-}
+const DEFAULT_AVATAR = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect fill="#202a3d" width="40" height="40"/><circle cx="20" cy="15" r="7" fill="#5b8def"/><path fill="#5b8def" d="M6 36c0-7.7 6.3-14 14-14s14 6.3 14 14z"/></svg>');
 
 async function api(path, opts={}) {
-  opts.headers = {...(opts.headers||{}), 'Authorization':'Bearer ' + token, 'Content-Type': 'application/json'};
+  opts.headers = {...(opts.headers||{}), 'Authorization':'Bearer ' + token};
   const r = await fetch(path, opts);
-  if (!r.ok) throw new Error(await r.text());
+  if (!r.ok) { if(r.status===401) logout(); throw new Error(await r.text()); }
   return r.json();
 }
+function safeUrl(u) { return (u && u.startsWith('/static/uploads/')) ? u : DEFAULT_AVATAR; }
+function escape(s) { return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
-function switchTab(tab, el) {
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  el.classList.add('active');
-  document.getElementById('tab-users').style.display = tab === 'users' ? 'block' : 'none';
-  document.getElementById('tab-chats').style.display = tab === 'chats' ? 'block' : 'none';
-  if (tab === 'users') loadUsers();
-  if (tab === 'chats') loadChats();
+async function doAuth(isReg) {
+  const u = document.getElementById('auth-user').value.trim();
+  const p = document.getElementById('auth-pass').value;
+  if (!u || !p) return alert('Заполни поля');
+  try {
+    if(isReg) await fetch('/api/register', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({username:u, password:p})});
+    const r = await fetch('/api/login', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: new URLSearchParams({username:u, password:p})});
+    if(!r.ok) throw new Error('Неверный логин или пароль');
+    token = (await r.json()).access_token;
+    localStorage.setItem('token', token);
+    location.reload();
+  } catch(e) { alert(e.message); }
+}
+function logout() { localStorage.removeItem('token'); location.reload(); }
+
+async function init() {
+  if(!token) { document.getElementById('auth').style.display = 'flex'; return; }
+  document.getElementById('auth').classList.add('hidden');
+  try {
+    me = await api('/api/me');
+    document.getElementById('me-avatar').src = safeUrl(me.avatar_thumb_url);
+    
+    if (me.is_creator) {
+      document.getElementById('me-name').innerHTML = `
+        <div class="creator-wrap">
+          <div class="creator-bg-icon">✈️</div>
+          <div class="creator-name">@${escape(me.username)}</div>
+          <div class="creator-sub">Создатель Missgram</div>
+        </div>`;
+    } else {
+      document.getElementById('me-name').textContent = '@' + me.username;
+    }
+
+    await loadUsers();
+    await loadChats();
+  } catch(e) { logout(); }
 }
 
 async function loadUsers() {
-  try {
-    const s = await api('/api/admin/stats');
-    document.getElementById('stats').innerHTML = `
-      <div class="stat-card glass"><div class="stat-value">${s.users}</div><div class="stat-label">Юзеров</div></div>
-      <div class="stat-card glass"><div class="stat-value" style="color:var(--danger)">${s.banned}</div><div class="stat-label">Забанено</div></div>
-    `;
-    const users = await api('/api/admin/users');
-    document.getElementById('users-list').innerHTML = users.map(u => `
-      <div class="user-card glass">
-        <div class="user-header">
-          <div class="user-name">
-            @${u.username} 
-            ${u.is_admin ? '<span class="badge admin">admin</span>' : ''}
-            ${u.is_banned ? '<span class="badge banned">banned</span>' : ''}
-            ${u.secondary_username ? `<span style="font-size:12px;color:var(--text-dim)">(${u.secondary_username})</span>` : ''}
-          </div>
-          <div class="user-balance">⭐ ${u.stars_balance} | 💎 ${u.gram_balance.toFixed(2)}</div>
-        </div>
-        <div class="actions-grid">
-          <button class="btn" onclick="addStars(${u.id})">⭐ Звёзды</button>
-          <button class="btn btn-blue" onclick="openGram(${u.id})">💎 TON</button>
-          <button class="btn btn-blue" onclick="grantPrem('${u.username}')">⭐ Premium</button>
-          <button class="btn btn-green" onclick="openNFT(${u.id})">🖼 NFT</button>
-          <button class="btn" onclick="openSecName(${u.id})">👤 2-й ЮЗ</button>
-          <button class="btn ${u.is_banned ? 'btn-green' : 'btn-red'}" onclick="ban(${u.id}, ${!u.is_banned})">${u.is_banned ? 'Разбанить' : 'Забанить'}</button>
-        </div>
-      </div>
-    `).join('');
-  } catch(e) { alert(e.message); }
+  const users = await api('/api/users');
+  const el = document.getElementById('users');
+  el.innerHTML = '';
+  users.forEach(u => {
+    usersMap[u.id] = u;
+    if(u.id === me.id) return;
+    
+    const d = document.createElement('div');
+    d.className = 'user-item';
+    
+    let nameHtml = `@${escape(u.username)}`;
+    if (u.is_creator) {
+      nameHtml = `
+        <div class="creator-wrap">
+          <div class="creator-bg-icon">✈️</div>
+          <div class="creator-name">@${escape(u.username)}</div>
+          <div class="creator-sub">Создатель Missgram</div>
+        </div>`;
+    }
+
+    d.innerHTML = `<img class="avatar" src="${safeUrl(u.avatar_thumb_url)}"> <span>${nameHtml}</span>`;
+    d.onclick = () => openDirect(u.id);
+    el.appendChild(d);
+  });
 }
 
 async function loadChats() {
-  try {
-    const chats = await api('/api/admin/chats');
-    document.getElementById('chats-list').innerHTML = chats.map(c => `
-      <div class="user-card glass">
-        <div class="user-header">
-          <div class="user-name">${c.is_channel ? '📢' : '👥'} ${c.title || 'Личный чат'}</div>
-          <div class="user-balance">${c.member_count} подп.</div>
-        </div>
-        <div class="actions-grid">
-          <button class="btn btn-blue" onclick="openInflate(${c.id})">📈 Накрутить подписчиков</button>
-        </div>
-      </div>
-    `).join('');
-  } catch(e) { alert(e.message); }
+  const chats = await api('/api/chats');
+  const el = document.getElementById('chats');
+  el.innerHTML = '';
+  chats.forEach(c => {
+    const d = document.createElement('div');
+    d.className = 'user-item';
+    d.textContent = c.title || `Чат #${c.id}`;
+    d.onclick = () => openChat(c.id, c.title);
+    el.appendChild(d);
+  });
 }
 
-// --- Модалки ---
-function closeModal(id) { document.getElementById(id).classList.remove('show'); }
-
-function openGram(id) { targetUid = id; document.getElementById('modal-gram').classList.add('show'); }
-function openSecName(id) { targetUid = id; document.getElementById('modal-username').classList.add('show'); }
-function openNFT(id) { targetUid = id; document.getElementById('modal-nft').classList.add('show'); }
-function openInflate(id) { targetCid = id; document.getElementById('modal-inflate').classList.add('show'); }
-
-// --- Действия ---
-async function doAddGram() {
-  const amount = parseFloat(document.getElementById('in-gram').value);
-  await api(`/api/admin/users/${targetUid}/gram/add`, {method:'POST', body: JSON.stringify({amount})});
-  closeModal('modal-gram'); loadUsers(); alert('TON начислены!');
+async function openDirect(userId) {
+  const chat = await api('/api/chats/direct/' + userId, {method:'POST'});
+  openChat(chat.id, chat.title || `Личный чат #${chat.id}`);
 }
 
-async function doSecName() {
-  const username = document.getElementById('in-secname').value;
-  const price = parseInt(document.getElementById('in-secprice').value);
-  await api(`/api/admin/users/${targetUid}/second-username`, {method:'POST', body: JSON.stringify({username, price})});
-  closeModal('modal-username'); loadUsers(); alert('Второй ЮЗ выдан!');
+async function openChat(id, title) {
+  currentChat = id;
+  
+  // Проверяем, является ли собеседник создателем (для личных чатов)
+  let headerHtml = escape(title || `Чат #${id}`);
+  if (id === currentChat && usersMap) {
+    const creator = Object.values(usersMap).find(u => u.is_creator);
+    // Если это личный чат с создателем, можно кастомизировать заголовок
+  }
+  document.getElementById('header').innerHTML = headerHtml;
+  document.getElementById('composer').style.display = 'flex';
+  document.getElementById('messages').innerHTML = '';
+
+  const msgs = await api(`/api/chats/${id}/messages`);
+  msgs.forEach(m => addMessage(m));
+
+  if (ws) ws.close();
+  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+  ws = new WebSocket(`${proto}://${location.host}/ws/${id}?token=${token}`);
+  ws.onmessage = (e) => {
+    const d = JSON.parse(e.data);
+    if (d.type === 'message') addMessage(d);
+  };
 }
 
-async function doNFT() {
-  const serial = parseInt(document.getElementById('in-nft-serial').value);
-  const model_name = document.getElementById('in-nft-model').value;
-  const backdrop = document.getElementById('in-nft-backdrop').value;
-  await api('/api/admin/nfts/grant-custom', {method:'POST', body: JSON.stringify({
-    username: '', user_id: targetUid, serial, model_name, backdrop, price: 100
-  })});
-  closeModal('modal-nft'); alert('NFT выдан!');
+function addMessage(m) {
+  if (document.getElementById('m-'+m.id)) return;
+  const box = document.getElementById('messages');
+  const el = document.createElement('div');
+  el.className = 'msg ' + (m.sender_id === me.id ? 'mine' : '');
+  el.id = 'm-'+m.id;
+  
+  const sender = usersMap[m.sender_id] || { username: 'user #' + m.sender_id };
+  
+  let nameHtml = `@${escape(sender.username)}`;
+  if (sender.is_creator) {
+    nameHtml = `
+      <div class="creator-wrap" style="display:inline-flex;">
+        <div class="creator-bg-icon" style="font-size:24px;left:-8px;">✈️</div>
+        <span class="creator-name">@${escape(sender.username)}</span>
+      </div>`;
+  }
+
+  let html = `<div class="meta">${nameHtml} · ${new Date(m.created_at).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}</div>`;
+  if (m.text) html += `<div class="text">${escape(m.text)}</div>`;
+  if (m.media_url) html += `<img class="media" src="${safeUrl(m.media_url)}" onclick="showLightbox('${safeUrl(m.media_url)}')">`;
+  
+  el.innerHTML = html;
+  box.appendChild(el);
+  box.scrollTop = box.scrollHeight;
 }
 
-async function doInflate() {
-  const amount = parseInt(document.getElementById('in-inflate').value);
-  await api(`/api/admin/chats/${targetCid}/inflate?amount=${amount}`, {method:'POST'});
-  closeModal('modal-inflate'); loadChats(); alert('Подписчики накручены!');
+async function sendMessage() {
+  const inp = document.getElementById('msg-input');
+  const text = inp.value.trim();
+  if (!text || !currentChat) return;
+  inp.value = '';
+  await api(`/api/chats/${currentChat}/messages`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({text})});
 }
 
-async function addStars(uid) {
-  const amount = parseInt(prompt('Сколько звёзд начислить?', '1000'));
-  if (!amount) return;
-  await api(`/api/admin/users/${uid}/stars/add`, {method:'POST', body: JSON.stringify({amount})});
-  loadUsers();
+function showLightbox(url) {
+  document.getElementById('lightbox-img').src = url;
+  document.getElementById('lightbox').style.display = 'flex';
 }
 
-async function grantPrem(username) {
-  const months = parseInt(prompt('На сколько месяцев выдать Premium?', '1'));
-  if (!months) return;
-  await api('/api/admin/premium/grant', {method:'POST', body: JSON.stringify({username, months})});
-  alert('Premium выдан!');
-}
-
-async function ban(uid, val) {
-  await api(`/api/admin/users/${uid}/ban?ban=${val}`, {method:'POST'});
-  loadUsers();
-}
-
-loadUsers();
+init();
 </script>
 </body>
 </html>
